@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Weekly cut-rose production forecasting: global and cost-aware machine learning (code and anonymized data)"
+version: 1.0
+license: MIT
+repository-code: "https://github.com/dar-montenegro/rose-production-forecasting"
+authors:
+  - family-names: "Montenegro-Carrasco"
+    given-names: "Dario A."
+    orcid: "https://orcid.org/0009-0004-6374-4805"
+    affiliation: "Universidad Politécnica Estatal del Carchi (UPEC)"
+  - family-names: "Sánchez-Pozo"
+    given-names: "Nadia N."
+    orcid: "https://orcid.org/0000-0003-0509-2082"
+    affiliation: "Universidad Politécnica Estatal del Carchi (UPEC); Mondragon University"
+  - family-names: "Urgilés-Urgilés"
+    given-names: "Gladys P."
+    orcid: "https://orcid.org/0000-0002-5125-8752"
+    affiliation: "Universidad Politécnica Estatal del Carchi (UPEC)"
+keywords:
+  - cut rose
+  - floriculture
+  - production forecasting
+  - gradient boosting
+  - asymmetric loss
