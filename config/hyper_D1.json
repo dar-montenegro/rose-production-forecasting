@@ -1,0 +1,23 @@
+{
+  "GB": {
+    "n_estimators": 150,
+    "learning_rate": 0.01204866200189507,
+    "max_depth": 4,
+    "min_samples_leaf": 22,
+    "min_samples_split": 11,
+    "subsample": 0.7352569320257187,
+    "max_features": 0.6935477577410117,
+    "loss": "squared_error"
+  },
+  "GB_cv_mae": 1714.9823247045226,
+  "GB_trials": 40,
+  "RF": {
+    "n_estimators": 550,
+    "max_depth": 7,
+    "min_samples_leaf": 7,
+    "min_samples_split": 4,
+    "max_features": 0.7245060772769072
+  },
+  "RF_cv_mae": 1717.3787439189553,
+  "RF_trials": 30
+}
