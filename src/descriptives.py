@@ -7,7 +7,7 @@ grp = test.groupby(['codigo', 'area'])['grupo'].first()
 D = d[d['target_next'].notna() | True].join(grp, on=['codigo', 'area']).dropna(subset=['grupo'])
 D = D[D['fecha'] >= '2022-01-03']
 rows = []
-for g, lab in [('original', 'Original cultivars'), ('new_in_domain', 'New, in volume domain'), ('new_low_volume', 'New, low volume'), (None, 'All')]:
+for g, lab in [('original', 'Reference cultivars'), ('new_in_domain', 'New, in volume domain'), ('new_low_volume', 'New, low volume'), (None, 'All')]:
     Q = D if g is None else D[D.grupo == g]
     s = Q.groupby(['codigo', 'area'])['p_bruta']
     wc = Q.groupby(['codigo', 'area'])['p_bruta'].apply(lambda x: (x.diff().abs() / x.shift()).replace([np.inf], np.nan).median())
@@ -18,7 +18,7 @@ for g, lab in [('original', 'Original cultivars'), ('new_in_domain', 'New, in vo
 t = pd.DataFrame(rows); t.to_csv(f'{OUT}/descriptives.csv', index=False); print(t.round(2).to_string(index=False))
 fig, axs = plt.subplots(2, 1, figsize=(9.5, 6.2), gridspec_kw=dict(height_ratios=[1.3, 1]))
 tot = D.groupby(['fecha', 'grupo'])['p_bruta'].sum().unstack() / 1000
-for g, lab, c in [('original', 'Original cultivars (11 series)', ORANGE), ('new_in_domain', 'New cultivars, in volume domain (33)', BLUE), ('new_low_volume', 'New cultivars, low volume (27)', AQUA)]:
+for g, lab, c in [('original', 'Reference cultivars (11 series)', ORANGE), ('new_in_domain', 'New cultivars, in volume domain (33)', BLUE), ('new_low_volume', 'New cultivars, low volume (27)', AQUA)]:
     axs[0].plot(tot.index, tot[g], color=c, lw=1.6, label=lab)
 axs[0].axvspan(pd.Timestamp('2022-12-26'), pd.Timestamp('2025-02-17'), color='#e3eefb', alpha=0.5, lw=0)
 axs[0].axvspan(pd.Timestamp('2025-02-24'), pd.Timestamp('2025-12-08'), color='#fde9df', alpha=0.6, lw=0)

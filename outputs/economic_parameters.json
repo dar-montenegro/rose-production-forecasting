@@ -1,10 +1,11 @@
 {
   "S10": {
     "discount": 0.1,
-    "k_PC": 0.802,
-    "k_PC_3cultivars": 0.818,
-    "k_GB": 0.814,
-    "tau_star": 0.1,
+    "k_PC": 0.81,
+    "k_PC_3cultivars": 0.824,
+    "k_GB": 0.81,
+    "k_RF": null,
+    "tau_star": 0.15,
     "tau_theory": [
       0.19618803018321496,
       0.21798538927653296
@@ -12,10 +13,11 @@
   },
   "S20": {
     "discount": 0.2,
-    "k_PC": 0.87,
-    "k_PC_3cultivars": 0.88,
-    "k_GB": 0.884,
-    "tau_star": 0.25,
+    "k_PC": 0.874,
+    "k_PC_3cultivars": 0.884,
+    "k_GB": 0.878,
+    "k_RF": null,
+    "tau_star": 0.2,
     "tau_theory": [
       0.3119901884835878,
       0.32802205879482954
@@ -23,10 +25,11 @@
   },
   "S30": {
     "discount": 0.3,
-    "k_PC": 0.92,
-    "k_PC_3cultivars": 0.934,
-    "k_GB": 0.934,
-    "tau_star": 0.4,
+    "k_PC": 0.922,
+    "k_PC_3cultivars": 0.936,
+    "k_GB": 0.918,
+    "k_RF": null,
+    "tau_star": 0.3,
     "tau_theory": [
       0.3986276363755182,
       0.4109121529830682

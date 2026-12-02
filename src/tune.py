@@ -4,6 +4,11 @@ import numpy as np, pandas as pd, optuna
 from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error
 from common import *
+import features as _F
+# The published hyperparameters (config/) were tuned with the base predictors (production, management, climate);
+# the cycle, pinch-pulse and calendar predictors were added afterwards. Set TUNE_ALL=1 to tune with all predictors.
+if os.environ.get('TUNE_ALL') != '1':
+    FULL = FULL[:len(_F.FULL_FEATURES)]
 optuna.logging.set_verbosity(optuna.logging.WARNING)
 which = sys.argv[1]   # D1, D3, D2
 N_GB, N_RF = 40, 30

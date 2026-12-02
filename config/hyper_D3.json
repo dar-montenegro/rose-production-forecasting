@@ -1,23 +1,23 @@
 {
   "GB": {
-    "n_estimators": 350,
-    "learning_rate": 0.031637258576910125,
+    "n_estimators": 200,
+    "learning_rate": 0.07057027804111855,
     "max_depth": 4,
-    "min_samples_leaf": 5,
-    "min_samples_split": 35,
-    "subsample": 0.9902369620938006,
-    "max_features": 0.5644791375529128,
+    "min_samples_leaf": 17,
+    "min_samples_split": 21,
+    "subsample": 0.789719596452392,
+    "max_features": 0.5705257865758742,
     "loss": "huber"
   },
-  "GB_cv_mae": 830.777817645034,
+  "GB_cv_mae": 794.6080210619315,
   "GB_trials": 40,
   "RF": {
-    "n_estimators": 450,
-    "max_depth": 13,
+    "n_estimators": 250,
+    "max_depth": 8,
     "min_samples_leaf": 11,
-    "min_samples_split": 17,
-    "max_features": 0.7222952297630577
+    "min_samples_split": 19,
+    "max_features": 0.610176027108923
   },
-  "RF_cv_mae": 817.3415238958564,
+  "RF_cv_mae": 766.0988589542974,
   "RF_trials": 30
 }

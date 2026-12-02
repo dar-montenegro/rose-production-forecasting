@@ -8,16 +8,30 @@ CONFIG = os.path.join(os.path.dirname(HERE), 'config')
 ORIG = ['Cod-012', 'Cod-013', 'Cod-032']   # the three 'original' cultivars
 
 from features import build_features, FULL_FEATURES as FULL, AR_FEATURES as AR, MANAGEMENT_FEATURES as MG, CLIMATE_FEATURES as CL
+from cycle_features import add_cycle_features, CYCLE_FEATURES, PULSE_FEATURES
+FULL, MG = list(FULL), list(MG)
 ROOT = os.path.dirname(HERE)
 DATA_FILE = os.environ.get('ROSE_DATA', os.path.join(ROOT, 'data', 'rose_weekly_anonymized.csv'))
+CYCLES_FILE = os.environ.get('ROSE_CYCLES', os.path.join(ROOT, 'data', 'crop_cycles_anonymized.csv'))
+TEST_START = pd.Timestamp(os.environ.get('TEST_START', '2025-01-06'))   # 50-week test including the Valentine's Day peak
+ALPHA = 0.3        # weight of the pinch pulse, selected on development data
+# volume threshold (post hoc): 2,904 stems/week in the raw data = development mean of the smallest original series;
+# the anonymized production is multiplied by 1.2537
+THR = float(os.environ.get('ROSE_THR', 2904 * 1.2537))
 data = build_features(DATA_FILE)
-# test = last 42 target weeks; evaluated series = >=20 test weeks with complete predictors
+# evaluated series: >= 20 complete weeks among the last 42 target weeks (71 series); test = target weeks from TEST_START
 _tw = np.array(sorted(data.loc[data['target_next'].notna(), 'target_date'].unique()))
 TEST_WEEKS = list(_tw[-42:]); FIRST_TEST = min(TEST_WEEKS)
 _t = data[data['target_date'].isin(TEST_WEEKS) & data['target_next'].notna()].dropna(subset=FULL + ['baseline_ma4'])
 _n = _t.groupby(['codigo', 'area']).size()
 SERIES = set(_n[_n >= 20].index)
 P2c = _t[[(c, a) in SERIES for c, a in zip(_t['codigo'], _t['area'])]][['codigo', 'area', 'fecha', 'target_date']].reset_index(drop=True)
+TEST_WEEKS = [w for w in _tw if w >= TEST_START]; FIRST_TEST = min(TEST_WEEKS)
+data = add_cycle_features(data, CYCLES_FILE, series=SERIES).sort_values(['codigo', 'area', 'fecha']).reset_index(drop=True)
+FULL.extend(CYCLE_FEATURES + PULSE_FEATURES); MG.extend(CYCLE_FEATURES + ['pulse_t', 'pulse_t1', 'pulse_change'])
+data['off_level'] = ALPHA * data['pulse_t1'].fillna(0); data['off_delta'] = ALPHA * data['pulse_change'].fillna(0)
+_t2 = data[data['target_date'].isin(TEST_WEEKS) & data['target_next'].notna()].dropna(subset=FULL + ['baseline_ma4'])
+P2c = _t2[[(c, a) in SERIES for c, a in zip(_t2['codigo'], _t2['area'])]][['codigo', 'area', 'fecha', 'target_date']].reset_index(drop=True)
 d = data[[(c, a) in SERIES for c, a in zip(data['codigo'], data['area'])]].copy()
 NEED = FULL + ['target_next', 'target_delta', 'baseline_ma4']
 dev = d[(d['target_date'] >= pd.Timestamp('2023-01-02')) & (d['target_date'] < FIRST_TEST)].dropna(subset=NEED).copy()
@@ -25,8 +39,6 @@ test = P2c[['codigo', 'area', 'fecha']].merge(d, on=['codigo', 'area', 'fecha'],
 assert len(test) == len(P2c)
 dev_o = dev[dev['codigo'].isin(ORIG)].copy()
 vol = dev.groupby(['codigo', 'area'])['prod_t'].mean().rename('vol_dev')
-# volume threshold (post hoc): development mean of the smallest original series (2,904 stems/week in the raw data)
-THR = float(vol[[c in ORIG for c, _ in vol.index]].min())
 test = test.join(vol, on=['codigo', 'area'])
 test['grupo'] = np.where(test['codigo'].isin(ORIG), 'original', np.where(test['vol_dev'] >= THR, 'new_in_domain', 'new_low_volume'))
 # MASE scale: in-sample MAE of persistence per series on development data
