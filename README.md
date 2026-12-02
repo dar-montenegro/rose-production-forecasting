@@ -1,6 +1,6 @@
 # Weekly cut-rose production forecasting: global, crop-cycle-aware and cost-aware machine learning
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24519245.svg)](https://doi.org/10.5281/zenodo.24519245)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24735494.svg)](https://doi.org/10.5281/zenodo.24735494)
 
 Code and anonymized data for the article *From Accuracy to Decision Value: Global and Cost-Aware Machine Learning
 for Weekly Cut-Rose Production Forecasting* (submitted to *Agriculture*, MDPI).
